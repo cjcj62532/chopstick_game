@@ -21,15 +21,15 @@ Visual Studio에서 `chopstick_game.slnx`를 엽니다. 솔루션은 x64와 x86 
 
 ### 클래스 다이어그램
 
-<!-- 클래스 다이어그램 삽입 위치 -->
+![클래스 다이어그램](docs/uml/chopsticks-class-diagram.svg)
 
 ### 유스케이스 다이어그램
 
-<!-- 유스케이스 다이어그램 삽입 위치 -->
+![유스케이스 다이어그램](docs/uml/chopsticks-usecase-diagram.svg)
 
 ### 액티비티 다이어그램
 
-<!-- 액티비티 다이어그램 삽입 위치 -->
+![액티비티 다이어그램](docs/uml/chopsticks-activity-diagram.svg)
 
 ## CRC 카드
 
