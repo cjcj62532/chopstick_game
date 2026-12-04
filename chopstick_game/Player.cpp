@@ -41,3 +41,8 @@ bool Player::redistribute(int left, int right) {
 bool Player::hasLost() const {
 	return !leftHand.isActive() && !rightHand.isActive();
 }
+
+// 성공한 재분배가 있었는지 확인한다.
+bool Player::hasUsedRedistribution() const {
+	return redistributionUsed;
+}

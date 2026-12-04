@@ -139,11 +139,19 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Hand.h" />
+    <ClInclude Include="Match.h" />
+    <ClInclude Include="Move.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="Round.h" />
     <ClInclude Include="RuleSet.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Hand.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Match.cpp" />
+    <ClCompile Include="Move.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Round.cpp" />
     <ClCompile Include="RuleSet.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
