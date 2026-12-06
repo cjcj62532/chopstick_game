@@ -1,19 +1,24 @@
 #include "Match.h"
 
 // 선택한 규칙을 준비하고 플레이어 1이 선공하는 첫 라운드를 시작한다.
-void Match::start(GameMode mode) {
-    if (mode == GameMode::Modulo) {
+void Match::start(GameMode newMode) {
+    if (newMode == GameMode::Modulo) {
         rules = std::make_unique<ModuloRules>();
     }
     else {
         rules = std::make_unique<EliminationRules>();
     }
 
+    mode = newMode;
     player1Wins = 0;
     player2Wins = 0;
     roundNumber = 1;
     result = GameResult::InProgress;
     currentRound.emplace(PlayerId::Player1);
+}
+
+GameMode Match::getMode() const {
+    return mode;
 }
 
 // 성공한 행동으로 라운드가 끝났을 때 승자의 점수를 올린다.

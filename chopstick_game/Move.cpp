@@ -6,8 +6,7 @@ AttackMove::AttackMove(HandSide source, HandSide target)
 }
 
 // 두 손이 모두 활성 상태면 모드 규칙에 따라 상대 손의 값을 갱신한다.
-bool AttackMove::execute(Player& current, Player& opponent,
-    const RuleSet& rules) const {
+bool AttackMove::execute(Player& current, Player& opponent, const RuleSet& rules) const {
     const Hand& attackingHand = current.getHand(sourceHand);
     Hand& defendingHand = opponent.getHand(targetHand);
 
@@ -15,8 +14,8 @@ bool AttackMove::execute(Player& current, Player& opponent,
         return false;
     }
 
-    const int result = rules.attackResult(attackingHand.getFingers(),
-        defendingHand.getFingers());
+    const int result = rules.attackResult(attackingHand.getFingers(), defendingHand.getFingers());
+
     return defendingHand.setFingers(result);
 }
 

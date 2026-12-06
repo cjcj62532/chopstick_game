@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="chopstick_game/chopstick_game.vcxproj" />
+  <Project Path="chopstick_game/chopstick_game.vcxproj" Id="447ea140-1c32-4ae1-ab52-42bb9daf1902" />
 </Solution>

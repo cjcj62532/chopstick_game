@@ -18,6 +18,7 @@ private:
     int player2Wins = 0;
     int roundNumber = 0;
     GameResult result = GameResult::InProgress;
+    GameMode mode = GameMode::Elimination;
 
     std::optional<Round> currentRound;
     std::unique_ptr<RuleSet> rules;
@@ -25,6 +26,7 @@ private:
 public:
     // 선택한 게임 모드로 새 매치를 시작하고 점수를 초기화한다.
     void start(GameMode mode);
+    GameMode getMode() const;
 
     // 현재 라운드에 행동을 적용하고, 라운드가 끝났으면 승수를 반영한다.
     bool play(const Move& move);

@@ -8,8 +8,7 @@ public:
     virtual ~Move() = default;
 
     // 행동을 적용하고, 성공하면 true를 반환한다.
-    virtual bool execute(Player& current, Player& opponent,
-        const RuleSet& rules) const = 0;
+    virtual bool execute(Player& current, Player& opponent, const RuleSet& rules) const = 0;
 };
 
 class AttackMove : public Move {
@@ -22,8 +21,7 @@ public:
     AttackMove(HandSide source, HandSide target);
 
     // 두 손이 모두 활성 상태일 때 상대 손에 공격 결과를 반영한다.
-    bool execute(Player& current, Player& opponent,
-        const RuleSet& rules) const override;
+    bool execute(Player& current, Player& opponent, const RuleSet& rules) const override;
 };
 
 class RedistributeMove : public Move {
@@ -36,6 +34,5 @@ public:
     RedistributeMove(int left, int right);
 
     // 현재 플레이어에게 두 손의 재분배를 요청한다.
-    bool execute(Player& current, Player& opponent,
-        const RuleSet& rules) const override;
+    bool execute(Player& current, Player& opponent, const RuleSet& rules) const override;
 };

@@ -138,6 +138,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="GameView.h" />
     <ClInclude Include="Hand.h" />
     <ClInclude Include="Match.h" />
     <ClInclude Include="Move.h" />
@@ -146,6 +147,7 @@
     <ClInclude Include="RuleSet.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="GameView.cpp" />
     <ClCompile Include="Hand.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Match.cpp" />
@@ -154,7 +156,22 @@
     <ClCompile Include="Round.cpp" />
     <ClCompile Include="RuleSet.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="assets\hands\hand_left_1.png" />
+    <Image Include="assets\hands\hand_left_2.png" />
+    <Image Include="assets\hands\hand_left_3.png" />
+    <Image Include="assets\hands\hand_left_4.png" />
+    <Image Include="assets\hands\hand_right_1.png" />
+    <Image Include="assets\hands\hand_right_2.png" />
+    <Image Include="assets\hands\hand_right_3.png" />
+    <Image Include="assets\hands\hand_right_4.png" />
+    <FontAsset Include="assets\fonts\Pretendard-Regular.otf;assets\fonts\Pretendard-Bold.otf;assets\fonts\OFL.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <Target Name="CopyGameAssets" AfterTargets="Build">
+    <Copy SourceFiles="@(Image)" DestinationFolder="$(OutDir)assets\hands" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(FontAsset)" DestinationFolder="$(OutDir)assets\fonts" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
