@@ -38,7 +38,7 @@ Visual Studio에서 `chopstick_game.slnx`를 엽니다. 솔루션은 x64와 x86 
 | `GameView` | 화면과 입력을 처리하고 행동을 만들어 `Match`에 전달합니다. | `Match`, `AttackMove`, `RedistributeMove` |
 | `Match` | 모드 규칙과 라운드를 관리하고 선공 순서와 누적 승수를 기록합니다. 라운드 승수는 라운드마다 한 번만 반영합니다. | `Round`, `Move`, `RuleSet`, `EliminationRules`, `ModuloRules` |
 | `Round` | 참가자 상태와 차례를 관리하고, 행동을 실행해 라운드 승패를 판정합니다. | `Player`, `Move`, `RuleSet` |
-| `Player` | 손 두 개와 재분배 기회를 관리하고 재분배의 유효성과 패배 조건을 검사합니다. | `Hand` |
+| `Player` | 	두 손의 상태를 관리한다. 재분배 시 각 손의 값이 0~4 범위인지, 총합이 유지되는지, 현재 배치와 다른지 검사한다. 양손이 모두 비활성 상태이면 패배로 판단한다. | `Hand` |
 | `Hand` | 손가락 수를 0~4로 유지하고 값 조회·갱신과 활성 여부 판정을 제공합니다. | 없음 |
 | `Move` | 행동을 실행하고 성공 여부를 반환하는 `execute()`를 정의하는 추상 클래스입니다. | 없음 |
 | `AttackMove` | 두 손이 모두 활성 상태인지 확인하고 규칙이 계산한 공격 결과를 상대 손에 적용합니다. | `Player`, `Hand`, `RuleSet` |
