@@ -35,8 +35,8 @@ Visual Studio에서 `chopstick_game.slnx`를 엽니다. 솔루션은 x64와 x86 
 
 | 클래스 | 책임 | 협력 객체 |
 | --- | --- | --- |
-| `GameView` | 화면과 입력을 처리하고 행동을 만들어 `Match`에 전달합니다. | `Match`, `AttackMove`, `RedistributeMove` |
-| `Match` | 모드 규칙과 라운드를 관리하고 선공 순서와 누적 승수를 기록합니다. 라운드 승수는 라운드마다 한 번만 반영합니다. | `Round`, `Move`, `RuleSet`, `EliminationRules`, `ModuloRules` |
+| `GameView` | `Match`와 `Round`에서 점수와 차례를 읽고, `Player`와 `Hand`에서 손 상태를 읽어 화면에 표시합니다. 마우스 입력으로 `AttackMove` 또는 `RedistributeMove`를 만들어 `Match`에 전달합니다. | `Match`, `Round`, `Player`, `Hand`, `AttackMove`, `RedistributeMove`|
+| `Match` | 	선택한 모드의 규칙으로 매치를 시작하고, 현재 라운드와 누적 승수를 관리합니다. 라운드가 끝나면 승수를 한 번 반영하고, 한 플레이어가 2승에 도달하면 매치를 종료합니다. 다음 라운드의 선공은 라운드 번호에 따라 정합니다. | `Round`, `Move`, `RuleSet`, `EliminationRules`, `ModuloRules` |
 | `Round` | 참가자 상태와 차례를 관리하고, 행동을 실행해 라운드 승패를 판정합니다. | `Player`, `Move`, `RuleSet` |
 | `Player` | 	두 손의 상태를 관리한다. 재분배 시 각 손의 값이 0~4 범위인지, 총합이 유지되는지, 현재 배치와 다른지 검사한다. 양손이 모두 비활성 상태이면 패배로 판단한다. | `Hand` |
 | `Hand` | 손가락 수를 0~4로 유지하고 값 조회·갱신과 활성 여부 판정을 제공합니다. | 없음 |
